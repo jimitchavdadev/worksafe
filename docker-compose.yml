@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: worksafe-postgres
+    environment:
+      POSTGRES_USER: worksafe
+      POSTGRES_PASSWORD: worksafe_dev_password
+      POSTGRES_DB: worksafe
+    ports:
+      - "15707:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U worksafe -d worksafe"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: worksafe-redis
+    ports:
+      - "16607:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

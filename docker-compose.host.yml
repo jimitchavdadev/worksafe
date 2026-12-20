@@ -1,0 +1,18 @@
+services:
+  postgres:
+    network_mode: host
+    command: ["postgres", "-p", "15707"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 15707 -U worksafe -d worksafe"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    network_mode: host
+    command: ["redis-server", "--port", "16607"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "16607", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
