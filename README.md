@@ -26,3 +26,10 @@ WorkSafe (`I07`) helps industrial safety teams detect PPE compliance via OpenCV 
    ```bash
    cd frontend && npm install && npm run build && npm run preview
    ```
+
+
+## Application Screenshots
+
+| Desktop View | Mobile View |
+|---|---|
+| ![Desktop](docs/assets/screenshots/desktop.png) | ![Mobile](docs/assets/screenshots/mobile.png) |
