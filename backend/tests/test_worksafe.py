@@ -19,6 +19,17 @@ def test_opencv_ppe_detector_distinguishes_compliant_and_noncompliant():
 def test_safety_api_incident_and_ppe_workflow():
     with TestClient(app) as client:
         assert client.get("/api/health").status_code == 200
+        assert client.post(
+            "/api/safety/incidents/999999/verify",
+            json={"corrective_action": "Nonexistent"},
+        ).status_code == 404
+
+        assert client.post(
+            "/api/safety/ppe-check",
+            data={"camera_zone": "Gate-1"},
+            files={"image": ("bad.png", b"not-an-image", "image/png")},
+        ).status_code == 422
+
         created = client.post(
             "/api/safety/incidents",
             json={
