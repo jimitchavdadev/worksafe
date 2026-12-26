@@ -33,3 +33,7 @@ WorkSafe (`I07`) helps industrial safety teams detect PPE compliance via OpenCV 
 | Desktop View | Mobile View |
 |---|---|
 | ![Desktop](docs/assets/screenshots/desktop.png) | ![Mobile](docs/assets/screenshots/mobile.png) |
+
+## License
+
+Copyright 2026 Jimit Chavda. Licensed under the [Apache License, Version 2.0](LICENSE).
